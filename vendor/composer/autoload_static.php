@@ -11,31 +11,65 @@ class ComposerStaticInit65e849cb466329547b51b8998edb7edf
     );
 
     public static $prefixLengthsPsr4 = array (
-        'I' =>
+        'W' =>
         array (
-            'Inc\\' => 4,
+            'WrkLst\\Plugin\\' => 14,
+        ),
+        'M' =>
+        array (
+            'Mustache\\' => 9,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Inc\\' =>
+        'WrkLst\\Plugin\\' =>
         array (
             0 => __DIR__ . '/../..' . '/inc',
         ),
-    );
-
-    public static $prefixesPsr0 = array (
-        'M' =>
+        'Mustache\\' =>
         array (
-            'Mustache' =>
-            array (
-                0 => __DIR__ . '/..' . '/mustache/mustache/src',
-            ),
+            0 => __DIR__ . '/..' . '/mustache/mustache/src',
         ),
     );
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Mustache_Cache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Cache_AbstractCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Cache_FilesystemCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Cache_NoopCache' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Compiler' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Context' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Engine' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_InvalidArgumentException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_LogicException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_RenderingException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_RuntimeException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_SyntaxException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_UnknownBlockException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_UnknownFilterException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_UnknownHelperException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_UnknownTemplateException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Exception_UnknownVariableException' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_HelperCollection' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_LambdaHelper' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Loader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Loader_ArrayLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Loader_CascadingLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Loader_FilesystemLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Loader_InlineLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Loader_MutableLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Loader_ProductionFilesystemLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Loader_StringLoader' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Logger' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Logger_AbstractLogger' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Logger_StreamLogger' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Parser' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Source' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Source_FilesystemSource' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Template' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
+        'Mustache_Tokenizer' => __DIR__ . '/..' . '/mustache/mustache/src/compat.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
@@ -43,7 +77,6 @@ class ComposerStaticInit65e849cb466329547b51b8998edb7edf
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit65e849cb466329547b51b8998edb7edf::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit65e849cb466329547b51b8998edb7edf::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit65e849cb466329547b51b8998edb7edf::$prefixesPsr0;
             $loader->classMap = ComposerStaticInit65e849cb466329547b51b8998edb7edf::$classMap;
 
         }, null, ClassLoader::class);

@@ -1,22 +1,22 @@
 {
     "name": "wrklst/wrklst-plugin",
     "description": "Integrate your WrkLst Database with your Wordpress Website.",
-    "type": "project",
-    "license": "GPL",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
     "authors": [
         {
             "name": "Tobias Vielmetter-Diekmann",
             "email": "tobias@wrklst.art"
         }
     ],
-    "minimum-stability": "dev",
     "require": {
-        "mustache/mustache": "^2.14",
+        "php": ">=7.4",
+        "mustache/mustache": "^3.2",
         "yahnis-elsts/plugin-update-checker": "^5.5"
     },
     "autoload": {
         "psr-4": {
-            "Inc\\": "./inc"
+            "WrkLst\\Plugin\\": "inc/"
         }
     }
 }

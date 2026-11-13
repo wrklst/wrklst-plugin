@@ -6,6 +6,23 @@
 
     window.WrkLstAjax = {
         /**
+         * Tell the editor that a request failed, wherever they are — a WrkLst page or the media
+         * modal: the loading spinner goes, a notice appears. Used when the caller handles no errors.
+         */
+        showError: function(message) {
+            $('#show_animation, #wlexh_show_animation').remove();
+            var $notice = $('#wrklst-ajax-error');
+            if (!$notice.length) {
+                $notice = $('<div id="wrklst-ajax-error" role="alert" title="Click to dismiss"></div>')
+                    .css({ position: 'fixed', left: '50%', bottom: '30px', transform: 'translateX(-50%)', zIndex: 200000, maxWidth: '520px',
+                           padding: '12px 16px', background: '#fff', borderLeft: '4px solid #d63638', boxShadow: '0 2px 12px rgba(0,0,0,.25)', cursor: 'pointer' })
+                    .on('click', function() { $(this).remove(); })
+                    .appendTo(document.body);
+            }
+            $notice.text('WrkLst: ' + (message || 'Unknown error'));
+        },
+
+        /**
          * Make AJAX request to WordPress
          */
         request: function(action, data, successCallback, errorCallback) {
@@ -24,6 +41,7 @@
                 dataType: 'json',
                 success: function(response) {
                     if (typeof response === 'object' && response.success) {
+                        $('#wrklst-ajax-error').remove();
                         if (typeof successCallback === 'function') {
                             successCallback(response.data);
                         }
@@ -32,6 +50,7 @@
                             errorCallback(response.data || { message: 'Unknown error' });
                         } else {
                             console.error('WrkLst Ajax Error:', response.data || 'Unknown error');
+                            window.WrkLstAjax.showError(response.data && response.data.message);
                         }
                     } else {
                         // Response is not JSON - likely HTML error
@@ -68,6 +87,7 @@
                         if (responseText) {
                             console.error('Response:', responseText);
                         }
+                        window.WrkLstAjax.showError(errorMessage);
                     }
                 }
             });

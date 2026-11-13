@@ -1,0 +1,62 @@
+/*
+ * The [wrklst_newsletter] form. Layout only: fonts, colours, fields and buttons are the theme's.
+ * Restyle through the classes — the same names WrkLst's own embedded form uses.
+ */
+.wl-nl-field,
+.wl-nl-topics,
+.wl-nl-wording,
+.wl-nl-text {
+    margin: 0 0 1em;
+}
+
+.wl-nl-label,
+.wl-nl-check {
+    display: block;
+}
+
+.wl-nl-input {
+    box-sizing: border-box;
+    max-width: 100%;
+    width: 24em;
+}
+
+.wl-nl-topics {
+    border: 0;
+    padding: 0;
+}
+
+.wl-nl-wording,
+.wl-nl-hint {
+    font-size: 0.875em;
+}
+
+.wl-nl-changed {
+    font-weight: bold;
+}
+
+.wl-nl-title {
+    font-weight: bold;
+}
+
+.wl-nl-message:empty {
+    margin: 0;
+}
+
+.wl-nl-link {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-decoration: underline;
+}
+
+/* The field people do not see and bots fill in. */
+.wl-nl-trap {
+    height: 1px;
+    left: -9999px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+}

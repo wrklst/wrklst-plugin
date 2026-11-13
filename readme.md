@@ -4,7 +4,7 @@
 **Tags:** wrklst, art, inventory, image, media, gallery  
 **Requires at least:** 5.0  
 **Tested up to:** 7.1  
-**Stable tag:** 3.22  
+**Stable tag:** 3.23  
 **License:** GPLv2  
 **License URI:** [http://www.gnu.org/licenses/gpl-2.0.html](http://www.gnu.org/licenses/gpl-2.0.html)  
 
@@ -42,6 +42,12 @@
 - **imgproxy-backed sizes**: thumbnails at `rs:fit:500:0`, uploaded copies at `rs:fit:2500:0`
 - **Optional inventory number** in WordPress captions, controlled from the settings page
 - **Biography webhook** support (with configurable bio/news formats and a webhook auth token)
+
+### Newsletter signup
+
+- **`[wrklst_newsletter]` shortcode** — a signup form for the newsletter you send with WrkLst, on any page or post. Labels, the consent wording and all messages come from WrkLst in the page's language
+- **Double opt-in, always** — WrkLst mails the visitor a confirmation (a code entered right in the form, or a link, as set in WrkLst). Nobody is subscribed without it
+- **One token** — it uses the WordPress plugin token from the settings, created in WrkLst with **Newsletter signup form** switched on; the token stays on the server and never reaches a browser
 
 ### Updates
 
@@ -89,6 +95,21 @@
 - Browse the full catalogue in a grid with the same search/filter controls as the Media Library tab
 - Click an artwork to import it directly into the Media Library
 
+### Newsletter signup form
+
+Put `[wrklst_newsletter]` on a page (in the block editor: a Shortcode block). Options:
+
+- `lang` — the form's language, e.g. `[wrklst_newsletter lang="de"]`. Default: the site's language; WrkLst falls back to English for a language it does not have
+- `names` — `none` (default, email only), `first` or `both` to also ask for the name: `[wrklst_newsletter names="both"]`
+
+The form needs a WordPress plugin token that was created with **Newsletter signup form** switched on (WrkLst → Settings → API tokens). A token created without it — every token from before plugin 3.23 — keeps showing works and exhibitions but takes no signups: create a new one and paste it under WrkLst → Settings.
+
+It also needs the newsletter in your WrkLst account to be ready for signups (sender, consent wording, imprint) and a page served over **HTTPS**. While it is not, visitors see nothing and a logged-in administrator sees a note with the reason. Topics offered in WrkLst appear as checkboxes.
+
+Styling: the form inherits the theme's fonts, fields and buttons. Its classes are those of WrkLst's own embedded form (`wl-nl`, `wl-nl-form`, `wl-nl-field`, `wl-nl-label`, `wl-nl-input`, `wl-nl-topics`, `wl-nl-check`, `wl-nl-wording`, `wl-nl-button`, `wl-nl-message`, `wl-nl-title`, `wl-nl-text`, `wl-nl-link`, `wl-nl-hint`).
+
+Behind a proxy or CDN that hides the visitor's address, return the real one from the `wrklst_newsletter_client_ip` filter — it is recorded with the consent and used for the form's limit of 30 requests per address in 15 minutes.
+
 ### Managing imported media
 
 - Imported artworks land in the Media Library with all metadata intact and can be inserted into posts and pages with the normal WordPress flow
@@ -107,6 +128,30 @@ The `vendor/` directory is committed to the repository so the repo can be droppe
 
 When updating dependencies, run `composer update` (or `composer require ...`) and commit the resulting changes to `vendor/` and `composer.lock` together. Bundled tests, fixtures, and dev metadata inside vendor packages are excluded via `.gitignore` to keep the tree small.
 
+### Structure
+
+| File | What it holds |
+| --- | --- |
+| `wrklst-plugin.php` | Header, constants, autoloader, update checker, boot |
+| `inc/Plugin.php` | Registers the parts below; activation and deactivation |
+| `inc/Options.php` | The `wrklst_options` row and its defaults |
+| `inc/ApiClient.php` | Calls to WrkLst (`/ext/api/wordpress/…`) with the account and token |
+| `inc/Settings.php` | Admin menu, settings page, sanitising |
+| `inc/Assets.php` | Admin scripts and styles |
+| `inc/Ajax.php` | Browse WrkLst, import an image (admin-ajax) |
+| `inc/PostTypes.php` | Optional post types Artist, Exhibition, Art Fair |
+| `inc/Biography.php`, `inc/BiographyWebhook.php` | Biography post type, shortcode and the webhook that fills it |
+| `inc/Newsletter.php` | `[wrklst_newsletter]` and its two REST endpoints |
+
+Classes live in the `WrkLst\Plugin` namespace (PSR-4, `inc/`). After adding or renaming a class run `composer dump-autoload` and commit `vendor/composer/`.
+
+### Tests
+
+`tests/run.sh /path/to/wordpress` runs against a throwaway WordPress that has the plugin active (it writes options, posts and attachments). No test framework, and HTTP is mocked — nothing leaves the machine.
+
+- `tests/snapshot.php` prints what the plugin does (menus, settings, assets, AJAX answers, imports, webhook, shortcode, uninstall). Run it before and after a change and `diff` the two outputs
+- `tests/newsletter.php` checks the newsletter form and its endpoints, and fails with a list of what broke
+
 ## Getting API Access
 
 The plugin authenticates with a **WordPress plugin** token from your WrkLst account. Any WrkLst admin can create one under **Settings → API tokens** (`https://<account>.wrklst.com/settings/apitokens`): choose "WordPress plugin", name it after your site, and paste the token — it is shown only once — into the plugin's settings. A WordPress plugin token can read works and exhibitions for your site and nothing else: no prices, nothing confidential, no access to the rest of the API. Revoke it from the same page at any time.
@@ -116,6 +161,21 @@ The plugin authenticates with a **WordPress plugin** token from your WrkLst acco
 For support and documentation, please visit [WrkLst Support](https://wrklst.art/support)
 
 ## Changelog
+
+### 3.23
+- New: newsletter signup form, `[wrklst_newsletter]`, for the newsletter sent with WrkLst (see "Newsletter signup form"). Needs a WrkLst account with the newsletter and a WordPress plugin token created with "Newsletter signup form" switched on; tokens created earlier keep working for works and exhibitions
+- Restructured: ten small classes in `inc/` under the `WrkLst\Plugin` namespace instead of sixteen files in seven folders. The old `Inc\` namespace is the one a popular plugin boilerplate uses, so two plugins built from it could load each other's classes
+- Fix: a search containing a quote (`O'Keeffe`) reached WrkLst with a backslash in it and found nothing
+- Fix: after activating the plugin, and after switching a post type on or off in the settings, its URLs gave a 404 until the permalink settings were saved by hand. The rewrite rules are now rebuilt
+- Fix: a backslash in a biography sent by the webhook was dropped when the biography was saved
+- Fix: when WrkLst refuses a request — a wrong or expired token, a lapsed subscription — the pickers now say so in a notice. They used to show "No matches"
+- Fix: no more deprecation notices from the biography templates on PHP 8.4 and newer (`mustache/mustache` 3.2)
+- Settings page: while the settings were never saved it says that no post type is active yet, instead of only showing ticked boxes
+- The plugin's scripts load only on the WrkLst pages and with the media modal, no longer on every admin page
+- One database query instead of one per image to mark what is already imported
+- Settings page: labels are tied to their fields, typos fixed, texts translatable
+- Removed the unused `assets/src` / `assets/dist` media selector and its npm setup (`package.json`, Alpine.js, esbuild) — nothing loaded it
+- Stored settings are unchanged; a switch is now saved as `1` / `0`, never as the posted text
 
 ### 3.22
 - Security: the WrkLst API token is now sent only as an `Authorization: Bearer` header on every request. Three of the four API calls used to put it in the query string, where it lands in access logs and caches
