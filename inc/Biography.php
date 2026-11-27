@@ -45,18 +45,21 @@ final class Biography
                 'not_found' => __('No biographies found', 'wrklst-plugin'),
                 'not_found_in_trash' => __('No biographies found in trash', 'wrklst-plugin'),
             ],
-            'public' => true,
-            'publicly_queryable' => true,
+            // A biography is what the shortcode shows, not a page of its own: it has no address, no
+            // archive, and is in no search, sitemap or REST answer. It is edited under WrkLst Biographies.
+            'public' => false,
+            'publicly_queryable' => false,
             'show_ui' => true,
             'show_in_menu' => true,
-            'query_var' => true,
-            'rewrite' => ['slug' => 'biography'],
+            'query_var' => false,
+            'rewrite' => false,
             'capability_type' => 'post',
-            'has_archive' => true,
+            'has_archive' => false,
             'hierarchical' => false,
             'menu_position' => null,
             'supports' => ['title', 'editor', 'author', 'thumbnail', 'excerpt', 'custom-fields'],
-            'show_in_rest' => true,
+            // The REST API serves every published post of a type it knows to anybody, public or not.
+            'show_in_rest' => false,
         ]);
     }
 

@@ -44,6 +44,23 @@ echo "bio again:";   post "$BIO"
 wp eval 'foreach (get_posts(["post_type"=>"wlbiography","numberposts"=>-1,"orderby"=>"ID","order"=>"ASC"]) as $p) { echo wp_json_encode([$p->post_title, $p->post_name, $p->post_status, $p->post_content, get_post_meta($p->ID, "wl_biography_data", true)]), "\n"; }
 echo do_shortcode("[wrklst_bio_content id=77]"), "\n", do_shortcode("[wrklst_bio_content newspage=1]"), "\n";'
 
+echo "== a biography has no address of its own"
+BIO_ID=$(wp eval 'echo get_posts(["post_type"=>"wlbiography","numberposts"=>1,"orderby"=>"ID","order"=>"ASC","fields"=>"ids"])[0];')
+# The status alone says little: an address WordPress does not know shows the front page with a 200.
+get() { body=$(curl -s -w '\n[%{http_code}]' "http://127.0.0.1:$PORT/$2"); echo "$1 $(echo "$body" | tail -n 1) shows the biography: $(echo "$body" | grep -c 'Solo<' | sed 's/^0$/no/; s/^[1-9][0-9]*$/yes/')"; }
+get "single by id" "?p=$BIO_ID&post_type=wlbiography"
+get "single by name" "?wlbiography=wrklst-ada-l-77"
+get "archive" "?post_type=wlbiography"
+get "rest list" "?rest_route=/wp/v2/wlbiography"
+get "rest item" "?rest_route=/wp/v2/wlbiography/$BIO_ID"
+wp eval 'echo "viewable: ", var_export(is_post_type_viewable("wlbiography"), true), ", in search: ", var_export(!get_post_type_object("wlbiography")->exclude_from_search, true), ", admin list: ", var_export(get_post_type_object("wlbiography")->show_ui, true), "\n";'
+
+echo "== permalink rules are rebuilt once after an update"
+wp eval 'update_option("wrklst_plugin_version", "0"); update_option("rewrite_rules", ["stale/?$" => "index.php"]);'
+wp eval 'echo "first request: stale rules ", get_option("rewrite_rules") ? "KEPT" : "dropped", "\n";'
+wp eval 'update_option("rewrite_rules", ["mine/?$" => "index.php"]);'
+wp eval 'echo "later request: rules ", get_option("rewrite_rules") ? "kept" : "DROPPED", "\n"; delete_option("rewrite_rules");'
+
 echo "== short webhook token is refused"
 wp option update wrklst_options '{"wlbiowebhook":1,"whapikey":"short"}' --format=json >/dev/null
 post '{"token":"short","artist":{"id":78,"display":"X"},"categories":[]}'

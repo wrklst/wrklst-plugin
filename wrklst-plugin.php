@@ -3,7 +3,7 @@
  * Plugin Name: WrkLst Plugin
  * Plugin URI: https://github.com/wrklst/wrklst-plugin
  * Description: Integrate your WrkLst Database with your WordPress Website.
- * Version: 3.23
+ * Version: 3.24
  * Author: Tobias Vielmetter-Diekmann
  * Author URI: https://wrklst.art/
  * License: GPLv2 or later
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('WRKLST_PLUGIN_VERSION', '3.23');
+define('WRKLST_PLUGIN_VERSION', '3.24');
 define('WRKLST_PLUGIN_FILE', __FILE__);
 define('WRKLST_PLUGIN_PATH', plugin_dir_path(__FILE__));
 define('WRKLST_PLUGIN_URL', plugin_dir_url(__FILE__));

@@ -28,6 +28,20 @@ final class Plugin
         foreach ($services as $service) {
             $service->register();
         }
+        add_action('init', [self::class, 'after_update'], 99);
+    }
+
+    /**
+     * An update does not run the activation hook. Once per version the rewrite rules are dropped,
+     * and WordPress rebuilds them on this request: addresses of a post type that changed or went
+     * away would otherwise linger until somebody saves the permalink settings.
+     */
+    public static function after_update()
+    {
+        if (get_option('wrklst_plugin_version') !== WRKLST_PLUGIN_VERSION) {
+            update_option('wrklst_plugin_version', WRKLST_PLUGIN_VERSION);
+            delete_option('rewrite_rules');
+        }
     }
 
     public static function activate()

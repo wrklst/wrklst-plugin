@@ -4,7 +4,7 @@
 **Tags:** wrklst, art, inventory, image, media, gallery  
 **Requires at least:** 5.0  
 **Tested up to:** 7.1  
-**Stable tag:** 3.23  
+**Stable tag:** 3.24  
 **License:** GPLv2  
 **License URI:** [http://www.gnu.org/licenses/gpl-2.0.html](http://www.gnu.org/licenses/gpl-2.0.html)  
 
@@ -161,6 +161,11 @@ The plugin authenticates with a **WordPress plugin** token from your WrkLst acco
 For support and documentation, please visit [WrkLst Support](https://wrklst.art/support)
 
 ## Changelog
+
+### 3.24
+- Biographies are no longer public pages. A biography is what `[wrklst_bio_content]` shows; since 3.0 each one also had an address of its own (`/biography/…`), an archive, and was listed in search and by the REST API to anybody. Now it is reachable only through the shortcode and, for editors, under WrkLst Biographies. If a page of your site links to a `/biography/…` address, link to the page that carries the shortcode instead
+- Biographies open in the classic editor (the block editor needs the REST API)
+- After an update the permalink rules are rebuilt once, so addresses that went away stop resolving. An update does not run the activation hook
 
 ### 3.23
 - New: newsletter signup form, `[wrklst_newsletter]`, for the newsletter sent with WrkLst (see "Newsletter signup form"). Needs a WrkLst account with the newsletter and a WordPress plugin token created with "Newsletter signup form" switched on; tokens created earlier keep working for works and exhibitions
